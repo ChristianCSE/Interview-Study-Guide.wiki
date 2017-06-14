@@ -21,6 +21,7 @@ access the app.
 
 
 Python & Docker
+`Dockerfile`: Re
 Docker container interacts directly with host kernel.
 Spin up more processes? Spin up more containers.
 Docker host? 
@@ -45,16 +46,46 @@ WORKDIR /usr/src/app
 COPY requirements.txt requirements.txt 
 RUN pip install -r requirements.txt
 
-# Copy the rest of the application's code
+# Copy the rest of the source code into app dir
 # copy all the source code 
 COPY . /usr/src/app
 
-# Run the app: run django migrations & runserver
-# not good for production practices. 
+# Run the app: run django migrations & runserver 
+# not good for production practices (using django test server). 
 CMD ["./run_app.sh"]
 
 ```
-Docker build -t nameApp # -t: tag Docker image with a name
-Container: chained images 
+`docker build -t nameApp` # -t: tag Docker image with a name
+Container: chained images
+# expose ports via localhost 
+`docker run -p 8002:8000 nameApp`
+
+We now have this IMAGE. 
+`docker run -d -p 8002:8000 nameApp`
+`docker logs` => what has been stdout in the container
+kill it `docker stop logger`
 
 
+## docker compose
+all the components of the app in a yml config file.
+```
+web:
+    build: .
+    links:
+        - 'db' #IMPORTANT!
+    ports:
+        - '8000:8000'
+    environment:
+        - 'DATABASE_HOST=db'
+        - 'DATABASE_NAME=postgres'
+        - 'DATABASE_USER=postgres'
+        - 'DATABASE_PASSWORD=postgres'
+db:
+    image: postgres:9.4 $ could do docker run -d --name db postgres9.4 (docker log db => print logs)
+```
+we want 2 containers: a web container and a pg container. 
+Docker will spin up two containers: db & web
+You need to link these two in order to actually use the db. 
+^ It's running on pg!
+`docker-compose up`: Runs the yml file 
+`docker-compose build`: Rebuild them 
