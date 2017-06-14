@@ -89,3 +89,7 @@ You need to link these two in order to actually use the db.
 ^ It's running on pg!
 `docker-compose up`: Runs the yml file 
 `docker-compose build`: Rebuild them 
+
+Cool Project to checkout 
+[project](https://bitbucket.org/markadams/pytexas-2015-demo)
+[video](https://www.youtube.com/watch?v=VhabrYF1nms)
